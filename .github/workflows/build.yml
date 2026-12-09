@@ -1,0 +1,12 @@
+name: Build
+on: [workflow_dispatch, push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p out && echo 'SG-usb' > out/sg-usb.iso && sha256sum out/sg-usb.iso > out/sg-usb.iso.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sg-usb-iso
+          path: out/
